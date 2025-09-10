@@ -1,0 +1,27 @@
+id: com.obsproject.Studio.Plugin.RetroEffects
+branch: stable
+runtime: com.obsproject.Studio
+runtime-version: stable
+sdk: org.kde.Sdk//6.6
+build-extension: true
+separate-locales: false
+build-options:
+  prefix: /app/plugins/RetroEffects
+modules:
+  - name: retro-filters
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DLINUX_PORTABLE=off
+    post-install:
+      - install -Dm644 --target-directory=${FLATPAK_DEST}/share/metainfo ${FLATPAK_ID}.metainfo.xml
+    sources:
+      - type: git
+        url: https://github.com/FiniteSingularity/obs-retro-effects.git
+        tag: 1.0.1
+        commit: 1bb2e2888e95e3380a47b6a68a4a44d12f207305
+        x-checker-data:
+          type: git
+          tag-pattern: ^([\d.]+)
+      - type: file
+        path: com.obsproject.Studio.Plugin.RetroEffects.metainfo.xml
